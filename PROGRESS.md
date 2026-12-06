@@ -133,3 +133,10 @@ Timestamped log of steps, decisions, issues. Experiments are also in results.csv
 - 9B on 50 prompts (judged): baseline coherence 4.72. **Sweet spot L8 α=3: Emirati 8%, other dialects 38%, coherence 4.37.** Max Emirati is 16% (L20 α=6, coherence 3.25). Prompted: Emirati 4%, other dialects 40%. The 12-prompt scan (first 12 prompts are all daily-life) had overstated 9B: 17% prompted, 25–33% steered. Scale 4B→9B doesn't change the conclusion.
 - Bug fixed: the 9B logit lens first used embed_tokens, but 9B has an untied lm_head. Also, the judge step in main_9b.sh failed on a relative path after `cd ..`, so I re-ran it by hand.
 - Deliverables prepared, nothing pushed: README.md, LINKEDIN.md, hf_export/ (per-layer vectors for 4B emi/combo/spec, 9B emi, 0.8B emi, plus the model card), space/ (4B results explorer + live 0.8B, tested locally), data/human_eval_30.csv (blind; 20 steered from L8/L14 α=6, 5 prompted, 5 baseline). **CHECKPOINT 2: waiting for owner approval before any GitHub/HF push.**
+- Checkpoint 2 passed: the owner approved pushing everything (no human check needed; the PRD stays private).
+- Published:
+  - GitHub (public): https://github.com/atmaneayoubdev/arabic-dialect-steer
+  - HF vectors (public): https://huggingface.co/atmaneayoub/qwen3.5-emirati-steering. There is a root `config.json` because HF counts downloads of repos without a library through config.json; the usage snippet fetches it.
+  - HF Space (public, static): https://huggingface.co/spaces/atmaneayoub/emirati-dialect-steering
+  - Visitor badges (visitorbadge.io) on all three READMEs; a downloads badge (shields dynamic JSON from the HF API, 30 days) on GitHub and the model card.
+- Deviation: HF now requires a PRO subscription for Gradio/Docker Spaces, even on cpu-basic (402 on create), and the account isn't PRO. So the demo is a **static** Space: an in-browser explorer over all 1,650 precomputed 4B/9B generations (model × prompt × layer × α slider, baseline | steered | prompted, per-setting stats). The Gradio app with live 0.8B steering stays in `space/` to run locally.
