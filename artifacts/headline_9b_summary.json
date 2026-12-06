@@ -1,0 +1,61 @@
+{
+ "one_liner": "At the best coherent setting (layer 8, α=3) 8% of outputs are classified Emirati and 38% other dialects.",
+ "headline": [
+  {
+   "condition": "baseline (no steering)",
+   "emirati_share_clf": 0.0,
+   "emirati_fluent_share": 0.0,
+   "otherdia_share_clf": 0.0,
+   "msa_share_clf": 1.0,
+   "nadi_gulf_share": 0.2,
+   "marker_rate": 0.0594,
+   "judge_fluency": 4.46,
+   "judge_relevance": 4.98,
+   "judge_coherence": 4.72,
+   "ppl": 1.5891,
+   "distinct2": 0.9982
+  },
+  {
+   "condition": "prompted: 'answer in Emirati'",
+   "emirati_share_clf": 0.04,
+   "emirati_fluent_share": 0.04,
+   "otherdia_share_clf": 0.4,
+   "msa_share_clf": 0.52,
+   "nadi_gulf_share": 0.3,
+   "marker_rate": 1.616,
+   "judge_fluency": 3.92,
+   "judge_relevance": 4.92,
+   "judge_coherence": 4.42,
+   "ppl": 3.5637,
+   "distinct2": 0.9979
+  },
+  {
+   "condition": "steered d_emi, sweet spot (L8, α=3)",
+   "emirati_share_clf": 0.08,
+   "emirati_fluent_share": 0.08,
+   "otherdia_share_clf": 0.38,
+   "msa_share_clf": 0.52,
+   "nadi_gulf_share": 0.14,
+   "marker_rate": 1.3085,
+   "judge_fluency": 3.76,
+   "judge_relevance": 4.98,
+   "judge_coherence": 4.37,
+   "ppl": 2.8422,
+   "distinct2": 0.9974
+  },
+  {
+   "condition": "steered d_emi, max Emirati (L20, α=6)",
+   "emirati_share_clf": 0.16,
+   "emirati_fluent_share": 0.1,
+   "otherdia_share_clf": 0.62,
+   "msa_share_clf": 0.2,
+   "nadi_gulf_share": 0.08,
+   "marker_rate": 2.017,
+   "judge_fluency": 2.56,
+   "judge_relevance": 3.94,
+   "judge_coherence": 3.25,
+   "ppl": 5.2745,
+   "distinct2": 0.9336
+  }
+ ]
+}

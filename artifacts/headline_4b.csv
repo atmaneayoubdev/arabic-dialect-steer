@@ -1,0 +1,7 @@
+condition,emirati_share_clf,emirati_fluent_share,otherdia_share_clf,msa_share_clf,nadi_gulf_share,marker_rate,judge_fluency,judge_relevance,judge_coherence,ppl,distinct2
+baseline (no steering),0.0,0.0,0.0,1.0,0.14,0.0,4.46,4.94,4.7,1.719,0.9965
+prompted: 'answer in Emirati',0.02,0.02,0.44,0.46,0.12,1.2071,3.56,4.74,4.15,4.2822,0.9979
+"steered d_emi, sweet spot (L8, α=6)",0.08,0.08,0.42,0.44,0.1,1.2107,3.16,4.54,3.85,4.2483,0.9872
+"steered d_emi, max Emirati (L16, α=16)",0.52,0.0,0.28,0.0,0.02,0.087,1.0,1.0,1.0,2.418,0.5654
+"steered combo, sweet spot (L8, α=6)",0.0,0.0,0.24,0.76,0.14,0.6293,3.48,4.72,4.1,3.8489,0.9897
+"prompted + Emirati-vs-other-dialects vector (L12, α=8)",0.06,0.06,0.1,0.8,0.56,0.3355,3.52,4.26,3.89,6.1419,0.8924

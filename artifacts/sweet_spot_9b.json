@@ -1,0 +1,10 @@
+{
+ "sweet_spot": {
+  "layers": "8",
+  "alpha": 3.0
+ },
+ "max_emirati": {
+  "layers": "20",
+  "alpha": 6.0
+ }
+}

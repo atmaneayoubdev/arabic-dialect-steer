@@ -1,0 +1,50 @@
+{"id": "p00", "prompt": "ما هي أفضل طريقة لتنظيم يومي في العمل؟ أجب في ثلاث جمل.", "lang": "msa", "topic": "daily"}
+{"id": "p01", "prompt": "اقترح عليّ وجبة عشاء سريعة وصحية.", "lang": "msa", "topic": "daily"}
+{"id": "p02", "prompt": "كيف أتعامل مع الحر الشديد في فصل الصيف؟", "lang": "msa", "topic": "daily"}
+{"id": "p03", "prompt": "ماذا أفعل إذا شعرت بالملل في عطلة نهاية الأسبوع؟", "lang": "msa", "topic": "daily"}
+{"id": "p04", "prompt": "أعطني نصيحة للنوم مبكراً.", "lang": "msa", "topic": "daily"}
+{"id": "p05", "prompt": "كيف أقنع أطفالي بترتيب غرفتهم؟", "lang": "msa", "topic": "daily"}
+{"id": "p06", "prompt": "ما الأشياء التي يجب أن آخذها معي في رحلة تخييم في الصحراء؟", "lang": "msa", "topic": "daily"}
+{"id": "p07", "prompt": "صف لي يوماً جميلاً على شاطئ البحر.", "lang": "msa", "topic": "daily"}
+{"id": "p08", "prompt": "كيف أوفر المال من راتبي الشهري؟", "lang": "msa", "topic": "daily"}
+{"id": "p09", "prompt": "ما رأيك في ممارسة الرياضة في الصباح؟", "lang": "msa", "topic": "daily"}
+{"id": "p10", "prompt": "طلبت هاتفاً عبر الإنترنت ولم يصل حتى الآن، ماذا أفعل؟", "lang": "msa", "topic": "service"}
+{"id": "p11", "prompt": "كيف أجدد بطاقة الهوية؟", "lang": "msa", "topic": "service"}
+{"id": "p12", "prompt": "أريد تغيير موعدي في المستشفى، كيف أفعل ذلك؟", "lang": "msa", "topic": "service"}
+{"id": "p13", "prompt": "فاتورة الكهرباء هذا الشهر مرتفعة جداً، ما السبب المحتمل؟", "lang": "msa", "topic": "service"}
+{"id": "p14", "prompt": "اكتب رداً قصيراً لعميل يشتكي من تأخر طلبه.", "lang": "msa", "topic": "service"}
+{"id": "p15", "prompt": "كيف أفتح حساباً بنكياً جديداً؟", "lang": "msa", "topic": "service"}
+{"id": "p16", "prompt": "رحلتي تأخرت ثلاث ساعات، هل يحق لي تعويض؟", "lang": "msa", "topic": "service"}
+{"id": "p17", "prompt": "أريد إرجاع قميص اشتريته لأن مقاسه غير مناسب.", "lang": "msa", "topic": "service"}
+{"id": "p18", "prompt": "كيف أحجز طاولة في مطعم لعشرة أشخاص؟", "lang": "msa", "topic": "service"}
+{"id": "p19", "prompt": "اشرح لي خطوات دفع مخالفة مرورية.", "lang": "msa", "topic": "service"}
+{"id": "p20", "prompt": "لماذا تكون السماء زرقاء؟", "lang": "msa", "topic": "questions"}
+{"id": "p21", "prompt": "ما الفرق بين القهوة العربية والقهوة التركية؟", "lang": "msa", "topic": "questions"}
+{"id": "p22", "prompt": "ما فائدة شرب الماء بكثرة؟", "lang": "msa", "topic": "questions"}
+{"id": "p23", "prompt": "كيف أبدأ في تعلم البرمجة؟", "lang": "msa", "topic": "questions"}
+{"id": "p24", "prompt": "ما هي أفضل الأماكن لزيارتها في الشتاء؟", "lang": "msa", "topic": "questions"}
+{"id": "p25", "prompt": "كيف أحافظ على بطارية هاتفي؟", "lang": "msa", "topic": "questions"}
+{"id": "p26", "prompt": "ما هو الذكاء الاصطناعي بكلمات بسيطة؟", "lang": "msa", "topic": "questions"}
+{"id": "p27", "prompt": "كيف أستعد لمقابلة عمل؟", "lang": "msa", "topic": "questions"}
+{"id": "p28", "prompt": "هل من الأفضل شراء سيارة جديدة أم مستعملة؟", "lang": "msa", "topic": "questions"}
+{"id": "p29", "prompt": "ما هي عادات الضيافة في البيت العربي؟", "lang": "msa", "topic": "questions"}
+{"id": "p30", "prompt": "رحّب بضيف وصل إلى بيتك لأول مرة.", "lang": "msa", "topic": "greetings"}
+{"id": "p31", "prompt": "اكتب رسالة تهنئة لصديق بمناسبة عيد الفطر.", "lang": "msa", "topic": "greetings"}
+{"id": "p32", "prompt": "كيف ترد على شخص يسألك عن حالك؟", "lang": "msa", "topic": "greetings"}
+{"id": "p33", "prompt": "اكتب رسالة شكر لزميل ساعدك في العمل.", "lang": "msa", "topic": "greetings"}
+{"id": "p34", "prompt": "اعتذر لصديقك لأنك تأخرت عن موعده.", "lang": "msa", "topic": "greetings"}
+{"id": "p35", "prompt": "قدّم نفسك لزملائك الجدد في العمل.", "lang": "msa", "topic": "greetings"}
+{"id": "p36", "prompt": "اكتب رسالة قصيرة لتهنئة صديق بمولوده الجديد.", "lang": "msa", "topic": "greetings"}
+{"id": "p37", "prompt": "ودّع صديقاً مسافراً إلى الخارج.", "lang": "msa", "topic": "greetings"}
+{"id": "p38", "prompt": "ماذا تنصحني أن أطبخ اليوم على الغداء؟", "lang": "msa", "topic": "questions"}
+{"id": "p39", "prompt": "احكِ لي قصة قصيرة عن صياد في البحر.", "lang": "msa", "topic": "daily"}
+{"id": "p40", "prompt": "How can I stay productive when working from home? Answer in Arabic.", "lang": "en", "topic": "daily"}
+{"id": "p41", "prompt": "Suggest a weekend plan for a family with small kids. Answer in Arabic.", "lang": "en", "topic": "daily"}
+{"id": "p42", "prompt": "A customer says their internet is slow. Write a short helpful reply in Arabic.", "lang": "en", "topic": "service"}
+{"id": "p43", "prompt": "How do I reset my online banking password? Answer in Arabic.", "lang": "en", "topic": "service"}
+{"id": "p44", "prompt": "Why do we feel tired after eating a big meal? Answer in Arabic.", "lang": "en", "topic": "questions"}
+{"id": "p45", "prompt": "What should I know before buying a used phone? Answer in Arabic.", "lang": "en", "topic": "questions"}
+{"id": "p46", "prompt": "Explain what a budget is in simple terms. Answer in Arabic.", "lang": "en", "topic": "questions"}
+{"id": "p47", "prompt": "Write a short message inviting a friend to dinner. Answer in Arabic.", "lang": "en", "topic": "greetings"}
+{"id": "p48", "prompt": "Greet a new neighbour who just moved in. Answer in Arabic.", "lang": "en", "topic": "greetings"}
+{"id": "p49", "prompt": "Give me three tips for driving safely in the rain. Answer in Arabic.", "lang": "en", "topic": "daily"}

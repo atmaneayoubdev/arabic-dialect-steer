@@ -1,0 +1,290 @@
+[
+ {
+  "layer": 0,
+  "cos_emi_dia": 0.8839772343635559,
+  "cos_emi_spec": 0.2643093764781952,
+  "norm_spec_over_emi": 0.47897079586982727,
+  "other_dialects_share_of_emi_shift": 0.9105228781700134,
+  "paired_sep_spec": {
+   "egyptian": 0.9130434782608695,
+   "levantine": 0.9565217391304348,
+   "moroccan": 0.967391304347826
+  }
+ },
+ {
+  "layer": 1,
+  "cos_emi_dia": 0.9057595729827881,
+  "cos_emi_spec": 0.18889844417572021,
+  "norm_spec_over_emi": 0.4371213912963867,
+  "other_dialects_share_of_emi_shift": 0.958137571811676,
+  "paired_sep_spec": {
+   "egyptian": 0.9347826086956522,
+   "levantine": 0.9782608695652174,
+   "moroccan": 0.9782608695652174
+  }
+ },
+ {
+  "layer": 2,
+  "cos_emi_dia": 0.936226487159729,
+  "cos_emi_spec": 0.1207243949174881,
+  "norm_spec_over_emi": 0.3615935146808624,
+  "other_dialects_share_of_emi_shift": 1.0036065578460693,
+  "paired_sep_spec": {
+   "egyptian": 0.967391304347826,
+   "levantine": 0.9456521739130435,
+   "moroccan": 0.9782608695652174
+  }
+ },
+ {
+  "layer": 3,
+  "cos_emi_dia": 0.9439955949783325,
+  "cos_emi_spec": 0.08449481427669525,
+  "norm_spec_over_emi": 0.3406902849674225,
+  "other_dialects_share_of_emi_shift": 1.0320134162902832,
+  "paired_sep_spec": {
+   "egyptian": 0.9239130434782609,
+   "levantine": 0.9239130434782609,
+   "moroccan": 0.967391304347826
+  }
+ },
+ {
+  "layer": 4,
+  "cos_emi_dia": 0.9533926248550415,
+  "cos_emi_spec": 0.07549785077571869,
+  "norm_spec_over_emi": 0.30996230244636536,
+  "other_dialects_share_of_emi_shift": 1.0593348741531372,
+  "paired_sep_spec": {
+   "egyptian": 0.9565217391304348,
+   "levantine": 0.8586956521739131,
+   "moroccan": 0.9456521739130435
+  }
+ },
+ {
+  "layer": 5,
+  "cos_emi_dia": 0.9574042558670044,
+  "cos_emi_spec": 0.04780589044094086,
+  "norm_spec_over_emi": 0.29764655232429504,
+  "other_dialects_share_of_emi_shift": 1.069524884223938,
+  "paired_sep_spec": {
+   "egyptian": 0.9130434782608695,
+   "levantine": 0.8478260869565217,
+   "moroccan": 0.9565217391304348
+  }
+ },
+ {
+  "layer": 6,
+  "cos_emi_dia": 0.9531913995742798,
+  "cos_emi_spec": 0.10793118923902512,
+  "norm_spec_over_emi": 0.30845728516578674,
+  "other_dialects_share_of_emi_shift": 1.0530556440353394,
+  "paired_sep_spec": {
+   "egyptian": 0.8804347826086957,
+   "levantine": 0.8369565217391305,
+   "moroccan": 0.9239130434782609
+  }
+ },
+ {
+  "layer": 7,
+  "cos_emi_dia": 0.9582919478416443,
+  "cos_emi_spec": 0.11968176066875458,
+  "norm_spec_over_emi": 0.28996405005455017,
+  "other_dialects_share_of_emi_shift": 1.0566924810409546,
+  "paired_sep_spec": {
+   "egyptian": 0.8913043478260869,
+   "levantine": 0.8260869565217391,
+   "moroccan": 0.9239130434782609
+  }
+ },
+ {
+  "layer": 8,
+  "cos_emi_dia": 0.9621990323066711,
+  "cos_emi_spec": 0.055508874356746674,
+  "norm_spec_over_emi": 0.27909210324287415,
+  "other_dialects_share_of_emi_shift": 1.0783040523529053,
+  "paired_sep_spec": {
+   "egyptian": 0.8913043478260869,
+   "levantine": 0.8043478260869565,
+   "moroccan": 0.9239130434782609
+  }
+ },
+ {
+  "layer": 9,
+  "cos_emi_dia": 0.9628291130065918,
+  "cos_emi_spec": 0.0610809400677681,
+  "norm_spec_over_emi": 0.27632033824920654,
+  "other_dialects_share_of_emi_shift": 1.0773277282714844,
+  "paired_sep_spec": {
+   "egyptian": 0.9130434782608695,
+   "levantine": 0.8152173913043478,
+   "moroccan": 0.9130434782608695
+  }
+ },
+ {
+  "layer": 10,
+  "cos_emi_dia": 0.9647133350372314,
+  "cos_emi_spec": 0.06784562766551971,
+  "norm_spec_over_emi": 0.2685790956020355,
+  "other_dialects_share_of_emi_shift": 1.0813392400741577,
+  "paired_sep_spec": {
+   "egyptian": 0.9021739130434783,
+   "levantine": 0.8043478260869565,
+   "moroccan": 0.9021739130434783
+  }
+ },
+ {
+  "layer": 11,
+  "cos_emi_dia": 0.9650496244430542,
+  "cos_emi_spec": 0.08495727181434631,
+  "norm_spec_over_emi": 0.26637575030326843,
+  "other_dialects_share_of_emi_shift": 1.0827953815460205,
+  "paired_sep_spec": {
+   "egyptian": 0.8913043478260869,
+   "levantine": 0.8043478260869565,
+   "moroccan": 0.9021739130434783
+  }
+ },
+ {
+  "layer": 12,
+  "cos_emi_dia": 0.9667679667472839,
+  "cos_emi_spec": 0.03914095088839531,
+  "norm_spec_over_emi": 0.26193320751190186,
+  "other_dialects_share_of_emi_shift": 1.1028152704238892,
+  "paired_sep_spec": {
+   "egyptian": 0.8695652173913043,
+   "levantine": 0.8152173913043478,
+   "moroccan": 0.9130434782608695
+  }
+ },
+ {
+  "layer": 13,
+  "cos_emi_dia": 0.9654577970504761,
+  "cos_emi_spec": 0.04705551266670227,
+  "norm_spec_over_emi": 0.2667892575263977,
+  "other_dialects_share_of_emi_shift": 1.0980216264724731,
+  "paired_sep_spec": {
+   "egyptian": 0.8913043478260869,
+   "levantine": 0.8152173913043478,
+   "moroccan": 0.9130434782608695
+  }
+ },
+ {
+  "layer": 14,
+  "cos_emi_dia": 0.9584360122680664,
+  "cos_emi_spec": 0.07812035083770752,
+  "norm_spec_over_emi": 0.2917863130569458,
+  "other_dialects_share_of_emi_shift": 1.0839097499847412,
+  "paired_sep_spec": {
+   "egyptian": 0.8804347826086957,
+   "levantine": 0.8478260869565217,
+   "moroccan": 0.9130434782608695
+  }
+ },
+ {
+  "layer": 15,
+  "cos_emi_dia": 0.9609919786453247,
+  "cos_emi_spec": 0.06571472436189651,
+  "norm_spec_over_emi": 0.28306108713150024,
+  "other_dialects_share_of_emi_shift": 1.0826588869094849,
+  "paired_sep_spec": {
+   "egyptian": 0.8804347826086957,
+   "levantine": 0.8478260869565217,
+   "moroccan": 0.9239130434782609
+  }
+ },
+ {
+  "layer": 16,
+  "cos_emi_dia": 0.960344672203064,
+  "cos_emi_spec": -0.01076919212937355,
+  "norm_spec_over_emi": 0.2912565767765045,
+  "other_dialects_share_of_emi_shift": 1.1150047779083252,
+  "paired_sep_spec": {
+   "egyptian": 0.9130434782608695,
+   "levantine": 0.8152173913043478,
+   "moroccan": 0.9347826086956522
+  }
+ },
+ {
+  "layer": 17,
+  "cos_emi_dia": 0.9587212800979614,
+  "cos_emi_spec": -0.03061787597835064,
+  "norm_spec_over_emi": 0.2994503378868103,
+  "other_dialects_share_of_emi_shift": 1.1200186014175415,
+  "paired_sep_spec": {
+   "egyptian": 0.9021739130434783,
+   "levantine": 0.7934782608695652,
+   "moroccan": 0.9347826086956522
+  }
+ },
+ {
+  "layer": 18,
+  "cos_emi_dia": 0.9617774486541748,
+  "cos_emi_spec": -0.027391286566853523,
+  "norm_spec_over_emi": 0.28706124424934387,
+  "other_dialects_share_of_emi_shift": 1.1115416288375854,
+  "paired_sep_spec": {
+   "egyptian": 0.9021739130434783,
+   "levantine": 0.8043478260869565,
+   "moroccan": 0.9456521739130435
+  }
+ },
+ {
+  "layer": 19,
+  "cos_emi_dia": 0.9617270231246948,
+  "cos_emi_spec": -0.0060655660927295685,
+  "norm_spec_over_emi": 0.28541260957717896,
+  "other_dialects_share_of_emi_shift": 1.1075406074523926,
+  "paired_sep_spec": {
+   "egyptian": 0.8913043478260869,
+   "levantine": 0.7934782608695652,
+   "moroccan": 0.9239130434782609
+  }
+ },
+ {
+  "layer": 20,
+  "cos_emi_dia": 0.9692568182945251,
+  "cos_emi_spec": -0.10754640400409698,
+  "norm_spec_over_emi": 0.26254647970199585,
+  "other_dialects_share_of_emi_shift": 1.1372371912002563,
+  "paired_sep_spec": {
+   "egyptian": 0.8695652173913043,
+   "levantine": 0.7608695652173914,
+   "moroccan": 0.9456521739130435
+  }
+ },
+ {
+  "layer": 21,
+  "cos_emi_dia": 0.9657344818115234,
+  "cos_emi_spec": -0.0664113461971283,
+  "norm_spec_over_emi": 0.27424055337905884,
+  "other_dialects_share_of_emi_shift": 1.1208759546279907,
+  "paired_sep_spec": {
+   "egyptian": 0.8804347826086957,
+   "levantine": 0.782608695652174,
+   "moroccan": 0.9347826086956522
+  }
+ },
+ {
+  "layer": 22,
+  "cos_emi_dia": 0.9668494462966919,
+  "cos_emi_spec": -0.10535566508769989,
+  "norm_spec_over_emi": 0.27322521805763245,
+  "other_dialects_share_of_emi_shift": 1.1320185661315918,
+  "paired_sep_spec": {
+   "egyptian": 0.8804347826086957,
+   "levantine": 0.7717391304347826,
+   "moroccan": 0.9347826086956522
+  }
+ },
+ {
+  "layer": 23,
+  "cos_emi_dia": 0.9794301986694336,
+  "cos_emi_spec": -0.36214298009872437,
+  "norm_spec_over_emi": 0.24025395512580872,
+  "other_dialects_share_of_emi_shift": 1.2069796323776245,
+  "paired_sep_spec": {
+   "egyptian": 0.7717391304347826,
+   "levantine": 0.7391304347826086,
+   "moroccan": 0.8913043478260869
+  }
+ }
+]

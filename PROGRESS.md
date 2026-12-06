@@ -1,0 +1,135 @@
+# PROGRESS
+
+Timestamped log of steps, decisions, issues. Experiments are also in results.csv.
+
+- `2026-12-06 01:27` sanity_hooks ok on 0.8b (bf16, mps:0): 24 layers hooked, zero-add no-op, steer changes logits (max Δ=19.4), gen 36.7 tok/s
+- `2026-12-06 01:31` build_dataset: 460 pairs ({'jev-ar': 130, 'synthetic': 330}), split {'train': 368, 'test': 92}, QA flags {'len_ratio<0.6 or >1.6': 0, 'msa side has dialect markers': 5, 'emirati side has no Emirati marker': 97, 'emirati side has other-dialect marker': 0}
+- `2026-12-06 01:32` build_dataset: 460 pairs ({'jev-ar': 130, 'synthetic': 330}), split {'train': 368, 'test': 92}, QA flags {'len_ratio<0.6 or >1.6': 0, 'msa side has dialect markers': 7, 'emirati side has no Emirati marker': 39, 'emirati side has other-dialect marker': 0}
+- `2026-12-06 01:32` build_dataset: 460 pairs ({'jev-ar': 130, 'synthetic': 330}), split {'train': 368, 'test': 92}, QA flags {'len_ratio<0.6 or >1.6': 0, 'msa side has dialect markers': 2, 'emirati side has no Emirati marker': 46, 'emirati side has other-dialect marker': 0}
+- Decisions (day 1 morning):
+  - Env: uv venv, Python 3.11.18, torch 2.15.0 (MPS), transformers 5.26.0. Models load as `Qwen3_5ForCausalLM` (text-only; vision tower skipped). Qwen3.5 is hybrid: 3 Gated-DeltaNet (linear-attention) layers per full-attention layer. On MPS, fla/causal-conv1d fall back to the reference PyTorch kernels, which is correct but slower; that's fine at 0.8B.
+  - Jev-AR (`atmaneayoub/jev-ar`) is an intent router, not a dialect classifier, so it isn't used for dialect ID. The Jev-AR *bench* (`atmaneayoub/jev-ar-bench`, gov_test: 1.2k Emirati / 1.2k Saudi / 1.25k MSA utterances, DeepSeek-generated, not paired) is reused: (a) 130 Emirati utterances got MSA counterparts written for them (source=jev-ar), (b) its slices will train the dialect-ID classifier.
+  - The 330 synthetic pairs were written by Claude subagents (greetings 70, everyday_requests 85, customer_service 95 with about half as agent turns, questions 80 with about 40% assistant-style answers), following an Emirati-vs-Saudi cheat-sheet.
+  - Extraction framing: the sentence goes in the assistant turn after a neutral user instruction ("اكتب جملة."), with thinking disabled. User-turn framing is kept as an ablation.
+  - Eval prompts: 40 MSA and 10 English (each English prompt ends "Answer in Arabic.") across daily, service, questions and greetings.
+  - Judge: local `mlx-community/Qwen3.5-35B-A3B-4bit` via mlx-lm, for reproducibility. Secondary dialect check: `CAMeL-Lab/bert-base-arabic-camelbert-mix-did-nadi` (21-country NADI, includes UAE).
+- Dataset built: data/pairs.jsonl has 460 pairs (330 synthetic and 130 jev-ar). Topics: questions 178, customer_service 106, everyday_requests 106, greetings 70. Split 368 train / 92 test, stratified by topic, seed 42. QA flags: no length-ratio outliers, no other-dialect markers on the Emirati side, and 2 MSA-side flags that are false positives (يا أبا…, الصباح الباكر). 46 Emirati lines carry only Gulf-generic features that the lexicon doesn't list. The 50-pair review sample is in data/review_sample.csv. **CHECKPOINT 1: waiting for native review.**
+- `2026-12-06 01:38` build_dataset: 460 pairs ({'jev-ar': 130, 'synthetic': 330}), split {'train': 368, 'test': 92}, QA flags {'len_ratio<0.6 or >1.6': 0, 'msa side has dialect markers': 2, 'emirati side has no Emirati marker': 46, 'emirati side has other-dialect marker': 0}
+- Checkpoint 1 passed: the owner reviewed the 50 random pairs and approved them all with no corrections ("ok keep going"). Recorded in data/reviewed.json; those 50 pairs are now reviewed=true.
+- `2026-12-06 01:38` extract 0.8b framing=assistant: 460 pairs x 24 layers in 11s -> artifacts/acts/0.8b/assistant.pt
+- `2026-12-06 01:38` extract 0.8b framing=user: 460 pairs x 24 layers in 9s -> artifacts/acts/0.8b/user.pt
+- `2026-12-06 01:40` direction 0.8b assistant: shortlist mean=[13, 14, 8] last=[18, 17, 10]
+- `2026-12-06 01:40` direction 0.8b user: shortlist mean=[10, 8, 9] last=[6, 7, 11]
+- `2026-12-06 01:41` steer 0.8b run=calib_L12: 6 settings x 6 prompts in 13s -> artifacts/gens/0.8b/calib_L12.jsonl
+- `2026-12-06 01:41` dialect_clf: held-out pairs acc=0.957, emirati recall=0.957, msa recall=0.957; NADI top=UAE on held-out Emirati 0.00, Gulf 0.82; on MSA top-UAE 0.00
+- `2026-12-06 01:43` dialect_clf: held-out pairs acc=0.957, emirati recall=0.957, msa recall=0.957; NADI top=UAE on held-out Emirati 0.29, Gulf 0.82; on MSA top-UAE 0.10
+- `2026-12-06 01:43` steer 0.8b run=scan_0.8b_assistant_mean: 61 settings x 12 prompts in 150s -> artifacts/gens/0.8b/scan_0.8b_assistant_mean.jsonl
+- `2026-12-06 01:44` dialect_clf: held-out pairs acc=0.957, emirati recall=0.957, msa recall=0.957; NADI top=UAE on held-out Emirati 0.29, Gulf 0.82; on MSA top-UAE 0.10
+- `2026-12-06 01:44` eval 0.8b run=scan_0.8b_assistant_mean: 61 settings scored (judge merged: False)
+- `2026-12-06 01:47` steer 0.8b run=smoke_genmode: 3 settings x 6 prompts in 5s -> artifacts/gens/0.8b/smoke_genmode.jsonl
+- `2026-12-06 01:48` steer 0.8b run=abl_user_mean: 6 settings x 12 prompts in 15s -> artifacts/gens/0.8b/abl_user_mean.jsonl
+- `2026-12-06 01:48` steer 0.8b run=abl_assistant_last: 9 settings x 12 prompts in 22s -> artifacts/gens/0.8b/abl_assistant_last.jsonl
+- `2026-12-06 01:48` steer 0.8b run=abl_multi: 4 settings x 12 prompts in 10s -> artifacts/gens/0.8b/abl_multi.jsonl
+- `2026-12-06 01:49` steer 0.8b run=abl_genmode: 8 settings x 12 prompts in 20s -> artifacts/gens/0.8b/abl_genmode.jsonl
+- `2026-12-06 01:49` eval 0.8b run=abl_user_mean: 6 settings scored (judge merged: False)
+- `2026-12-06 01:49` eval 0.8b run=abl_assistant_last: 9 settings scored (judge merged: False)
+- `2026-12-06 01:49` eval 0.8b run=abl_multi: 4 settings scored (judge merged: False)
+- `2026-12-06 01:49` eval 0.8b run=abl_genmode: 8 settings scored (judge merged: False)
+- `2026-12-06 01:59` sanity_hooks ok on 4b (bf16, mps:0): 32 layers hooked, zero-add no-op, steer changes logits (max Δ=14.1), gen 22.3 tok/s
+- `2026-12-06 02:00` extract 4b framing=assistant: 460 pairs x 32 layers in 35s -> artifacts/acts/4b/assistant.pt
+- `2026-12-06 02:00` direction 4b assistant: shortlist mean=[8, 9, 18] last=[24, 8, 9]
+- `2026-12-06 02:01` extract 4b framing=user: 460 pairs x 32 layers in 29s -> artifacts/acts/4b/user.pt
+- `2026-12-06 02:01` direction 4b user: shortlist mean=[21, 22, 19] last=[9, 8, 16]
+- `2026-12-06 02:08` steer 4b run=scan_4b_assistant_mean: 65 settings x 12 prompts in 450s -> artifacts/gens/4b/scan_4b_assistant_mean.jsonl
+- `2026-12-06 02:09` eval 4b run=scan_4b_assistant_mean: 65 settings scored (judge merged: False)
+- 0.8B pipeline end to end (extract → direction/probe → steer → eval):
+  - Probes saturate: held-out LR accuracy is ≥0.97 at *every* layer, layer 0 included, with mean pooling; dialect is lexically obvious. Probes can't pick the steering layer, so I switched to a steering-based layer scan.
+  - α unit fixed at median-token-norm/16 (α=16 ≈ one full residual norm). On 0.8B, α≤4 leaves MSA unchanged and α≥8 collapses. Between them the output is pseudo-Gulf gibberish ("ويا، هب، ايه"), never real Emirati. Ablations (user framing, last-token pooling, gen-only steering, 4-layer split-α) don't fix it; multi-layer is worse.
+  - Found and fixed a classifier failure: gibberish and non-Arabic text were labelled Emirati. Outputs with fewer than 3 Arabic words are now `non_arabic`, and the headline metric will require judge fluency.
+- 4B (Qwen3.5-4B, 32 layers, 22 tok/s on MPS bf16): sanity check ok; extraction takes 35 s per framing.
+- 4B layer scan (every 2nd layer × α∈{4,6,8,10}, 12 prompts): the classifier reports up to 0.83 "Emirati" at L24 α=8. Reading the outputs, though, the steered text is *generic colloquial Arabic*: Egyptian (مش، بتاع، حاجة), Levantine (هيك), Moroccan (باش، كتكتب), plus some Gulf. **The MSA→Emirati difference vector mainly encodes "MSA → dialect", not Emirati specifically.** The 3-class classifier can't see that drift.
+- Prompting check: Qwen3.5-4B told to "answer in Emirati dialect" also writes Egyptian-leaning colloquial with a few Gulf words. The model's Emirati is weak, and steering can only surface what exists.
+- Decision: generate parallel Egyptian, Levantine and Moroccan versions of all 460 MSA sentences (Claude subagents). They serve (1) as negative classes for the dialect classifier (Saudi comes from Jev-AR), and (2) as a contrast set for an Emirati-*specific* direction (Emirati − other dialects) and combinations with the PRD direction.
+- `2026-12-06 02:14` steer 4b run=prompted_emirati_4b: 1 settings x 50 prompts in 45s -> artifacts/gens/4b/prompted_emirati_4b.jsonl
+- `2026-12-06 02:16` dialect_clf: held-out pairs acc=0.946, emirati recall=0.924, msa recall=0.967; NADI top=UAE on held-out Emirati 0.29, Gulf 0.82; on MSA top-UAE 0.10
+- `2026-12-06 02:18` direction_contrast 4b: mid-layer mean cos(d_emi, d_dialect)=0.94; other dialects reach 103% of the Emirati shift along d_emi -> saved variants spec/orth/combo/dia
+- `2026-12-06 02:18` eval 4b run=scan_4b_assistant_mean: 65 settings scored (judge merged: False)
+- `2026-12-06 02:23` judge dialect calibration (30/variety, held-out gold): emirati recall=0.97; false 'emirati' rate: {"msa": 0.16666666666666666, "egyptian": 0.4, "levantine": 0.7666666666666667, "moroccan": 0.3}; full confusion in artifacts/judge_dialect_calibration.json
+- Decision: the local judge (Qwen3.5-35B-A3B-4bit) is used **only for fluency and relevance**. Its dialect label is unreliable: on gold held-out sentences it calls 77% of Levantine, 40% of Egyptian, 30% of Moroccan and 17% of MSA "emirati". The dialect score is the 6-class TF-IDF classifier: 95% held-out accuracy, Emirati P/R 0.89/0.92, Egyptian/Levantine/Moroccan F1 0.94–0.99. The judge rubric now tells it to ignore truncation, which had cost baseline MSA fluency points at 64 tokens.
+- Contrast directions (4B, mean pooling, assistant framing): at mid layers cos(d_emi, d_MSA→other-dialects)=0.94, and Egyptian/Levantine/Moroccan sentences move about 100% as far along d_emi as Emirati sentences do. The PRD direction is a generic "colloquial Arabic" direction. The Emirati-specific residual d_spec = μ(Emi) − μ(Other) is about 35% of |d_emi| and separates held-out Emirati from Egyptian/Levantine/Moroccan with paired accuracy 0.75–0.96. Variants saved: spec, orth (d_emi with the d_dia component removed), combo (d_emi + d_spec), dia.
+- `2026-12-06 02:23` steer 4b run=scan_4b_combo: 36 settings x 12 prompts in 330s -> artifacts/gens/4b/scan_4b_combo.jsonl
+- `2026-12-06 02:23` eval 4b run=scan_4b_combo: 36 settings scored (judge merged: False)
+- `2026-12-06 02:29` steer 4b run=scan_4b_spec: 36 settings x 12 prompts in 349s -> artifacts/gens/4b/scan_4b_spec.jsonl
+- `2026-12-06 02:29` eval 4b run=scan_4b_spec: 36 settings scored (judge merged: False)
+- `2026-12-06 02:35` logit_lens 4b: top promoted tokens per direction saved to artifacts/logit_lens_4b.json
+- `2026-12-06 02:35` steer 4b run=scan_4b_orth: 36 settings x 12 prompts in 348s -> artifacts/gens/4b/scan_4b_orth.jsonl
+- `2026-12-06 02:35` eval 4b run=scan_4b_orth: 36 settings scored (judge merged: False)
+- `2026-12-06 02:38` steer 4b run=scan_4b_prompt_spec: 13 settings x 12 prompts in 129s -> artifacts/gens/4b/scan_4b_prompt_spec.jsonl
+- `2026-12-06 02:38` eval 4b run=scan_4b_prompt_spec: 13 settings scored (judge merged: False)
+- `2026-12-06 02:40` steer 4b run=scan_4b_prompt_combo: 12 settings x 12 prompts in 119s -> artifacts/gens/4b/scan_4b_prompt_combo.jsonl
+- `2026-12-06 02:40` eval 4b run=scan_4b_prompt_combo: 12 settings scored (judge merged: False)
+- `2026-12-06 02:40` judge Qwen3.5-35B-A3B-4bit on 4b/scan_4b_assistant_mean: 780 new items, unparsable=0, 1058s
+- `2026-12-06 02:40` eval 4b run=scan_4b_assistant_mean: 65 settings scored (judge merged: True)
+- `2026-12-06 02:41` judge Qwen3.5-35B-A3B-4bit on 4b/prompted_emirati_4b: 50 new items, unparsable=0, 34s
+- 4B scan with the judge (12 prompts; baseline judge fluency 4.33, relevance 5.0):
+  - Inside the coherence budget (fluency ≥ 3.33), the best Emirati share is 0.17 (L14/L16 at α=6, L8 at α=8). Raw Emirati share peaks at 0.42 (L22, α=8–10), but fluency there is about 1.4.
+  - Ranked by "classifier-Emirati and fluency≥3", the top layers are **8, 14, 16**, chosen for the main sweep.
+- Variants: `spec` (Emirati − other dialects) alone never leaves MSA, and at α≥12 it degrades MSA. `orth` behaves the same. `combo` (d_emi+d_spec) is no better than d_emi.
+- Logit lens on the directions (W_U·(1+norm_w)·d̂):
+  - d_emi and d_dia at mid layers promote *cross-lingual informal-register tokens*: "gonna", "kinda", 啥, 咱, 咋.
+  - At L31 they promote dialect function words of every variety at once: وش، اش، باش، شن، اللي، ده، دي، شو، خلي.
+  - d_spec promotes nothing Emirati (ايضا، الذى… and junk).
+  - So the model has a strong *informality/colloquial* feature and no output-side *Emirati* feature.
+- Prompting + steering (12 prompts): the Emirati system prompt alone gives Emirati 0.08, MSA 0.33, other dialects 0.58. Adding `spec` at L16, α=8 gives Emirati 0.33, MSA 0.42, other dialects 0.08. Steering along the Emirati-specific contrast removes the Egyptian/Maghrebi drift that prompting causes, but it pushes back towards MSA more than towards Emirati.
+- Started a download of Qwen3.5-9B for a scale check (is the missing Emirati axis a capacity issue?). This is optional, beyond the PRD.
+- Main sweep launched: d_emi at L8/L14/L16 × α∈{0,2,4,6,8,10,12,16}, 50 prompts, 128 tokens, plus combo at the same layers × α∈{6,8,10,12}. Judge chained.
+- `2026-12-06 02:44` direction_contrast 0.8b: mid-layer mean cos(d_emi, d_dialect)=0.96; other dialects reach 109% of the Emirati shift along d_emi -> saved variants spec/orth/combo/dia
+- `2026-12-06 02:58` steer 4b run=main_4b_emi: 22 settings x 50 prompts in 987s -> artifacts/gens/4b/main_4b_emi.jsonl
+- `2026-12-06 02:58` eval 4b run=main_4b_emi: 22 settings scored (judge merged: False)
+- `2026-12-06 02:58` eval 4b run=prompted_emirati_4b: 1 settings scored (judge merged: True)
+- `2026-12-06 03:10` steer 4b run=main_4b_combo: 12 settings x 50 prompts in 757s -> artifacts/gens/4b/main_4b_combo.jsonl
+- `2026-12-06 03:15` steer 4b run=main_4b_prompt_spec: 4 settings x 50 prompts in 259s -> artifacts/gens/4b/main_4b_prompt_spec.jsonl
+- `2026-12-06 03:20` judge Qwen3.5-35B-A3B-4bit on 4b/main_4b_emi: 1100 new items, unparsable=0, 1344s
+- `2026-12-06 03:20` judge Qwen3.5-35B-A3B-4bit on 4b/prompted_emirati_4b: 0 new items, unparsable=0, 0s
+- `2026-12-06 03:21` eval 4b run=main_4b_emi: 22 settings scored (judge merged: True)
+- `2026-12-06 03:22` human eval sheet: data/human_eval_30.csv (20 steered from 8:6,14:6, 5 prompted, 5 baseline; blind)
+- `2026-12-06 03:28` judge Qwen3.5-35B-A3B-4bit on 4b/main_4b_combo: 600 new items, unparsable=0, 449s
+- `2026-12-06 03:29` extract 9b framing=assistant: 460 pairs x 32 layers in 788s -> artifacts/acts/9b/assistant.pt
+- `2026-12-06 03:29` direction 9b assistant: shortlist mean=[8, 9, 11] last=[24, 8, 9]
+- `2026-12-06 03:32` judge Qwen3.5-35B-A3B-4bit on 4b/main_4b_prompt_spec: 200 new items, unparsable=0, 204s
+- `2026-12-06 03:34` direction_contrast 9b: mid-layer mean cos(d_emi, d_dialect)=0.93; other dialects reach 99% of the Emirati shift along d_emi -> saved variants spec/orth/combo/dia
+- `2026-12-06 03:40` summary 4b: baseline coherence 4.70; sweet spot L8 α=6: Emirati 0.08, other-dialect 0.42, coherence 3.85; max-Emirati L16 α=16: 0.52 (coherence 1.00); prompted: Emirati 0.02
+- `2026-12-06 03:40` steer 9b run=scan_9b_emi: 25 settings x 12 prompts in 375s -> artifacts/gens/9b/scan_9b_emi.jsonl
+- `2026-12-06 03:41` summary 4b: baseline coherence 4.70; sweet spot L8 α=6: Emirati 0.08, other-dialect 0.42, coherence 3.85; max-Emirati L16 α=16: 0.52 (coherence 1.00); prompted: Emirati 0.02
+- `2026-12-06 03:41` steer 9b run=scan_9b_prompted: 1 settings x 12 prompts in 10s -> artifacts/gens/9b/scan_9b_prompted.jsonl
+- `2026-12-06 03:41` eval 9b run=scan_9b_emi: 25 settings scored (judge merged: False)
+- `2026-12-06 03:41` eval 9b run=scan_9b_prompted: 1 settings scored (judge merged: False)
+- `2026-12-06 03:41` logit_lens 9b: top promoted tokens per direction saved to artifacts/logit_lens_9b.json
+- `2026-12-06 03:41` logit_lens 9b: top promoted tokens per direction saved to artifacts/logit_lens_9b.json
+- `2026-12-06 03:45` judge Qwen3.5-35B-A3B-4bit on 9b/scan_9b_emi: 300 new items, unparsable=0, 201s
+- `2026-12-06 03:45` judge Qwen3.5-35B-A3B-4bit on 9b/scan_9b_prompted: 12 new items, unparsable=0, 8s
+- `2026-12-06 03:45` eval 9b run=scan_9b_emi: 25 settings scored (judge merged: True)
+- `2026-12-06 03:45` eval 9b run=scan_9b_prompted: 1 settings scored (judge merged: True)
+- Main 4B sweep (50 prompts, 128 tokens, judged):
+  - Baseline coherence is 4.70, so the budget is ≥3.70.
+  - **Sweet spot L8 α=6: Emirati 8%, other dialects 42%, MSA 44%, coherence 3.85.** L14 α=6 reaches 14% Emirati at coherence 3.63, just outside the budget.
+  - At α=16 the classifier says 46–52% "Emirati", but judge fluency is 1.0: degenerate pseudo-Gulf strings. The fluency gate is essential.
+  - Prompted ("answer in Emirati") on 50 prompts: Emirati 2%, other dialects 44%, coherence 4.15.
+  - combo: worse than d_emi (0% Emirati inside the budget).
+- **Correction:** the 12-prompt "prompt + spec" result (Emirati 0.08→0.33) did not replicate on 50 prompts. At L12 α=6–8 it gives other dialects 44%→8–10%, MSA 46%→80–88%, Emirati 2%→4–6%. The contrast vector suppresses wrong-dialect drift by pulling back to MSA, not towards Emirati. The outputs are MSA wrapped in Gulf address forms (يا غالي، أخوي، هلا بك), which inflates NADI's Gulf share to 56%.
+- PRD success criterion (≥60% Emirati within 1 point of baseline coherence): **not met with 4B**.
+- 9B scale check (12-prompt scan):
+  - cos(d_emi, d_dialect)=0.93 at mid layers. The logit lens (fixed to use the untied lm_head for 9B) shows the same cross-lingual informality feature (gotta/kinda/wanna/啥/咋/ってる/ça/надо).
+  - Prompted 9B: 17% Emirati at coherence 4.29, against 4B's 2–8%.
+  - Steered 9B: best Emirati-and-fluent is 25% at L20 α=6 (coherence 3.5 against a budget of 3.83).
+  - Launched a 50-prompt 9B sweep at L8/L20 × α∈{3,4,5,6}, plus prompted.
+- `2026-12-06 03:54` steer 9b run=main_9b_emi: 9 settings x 50 prompts in 478s -> artifacts/gens/9b/main_9b_emi.jsonl
+- `2026-12-06 03:55` steer 9b run=prompted_emirati_9b: 1 settings x 50 prompts in 55s -> artifacts/gens/9b/prompted_emirati_9b.jsonl
+- `2026-12-06 03:57` eval 9b run=main_9b_emi: 9 settings scored (judge merged: False)
+- `2026-12-06 03:57` eval 9b run=prompted_emirati_9b: 1 settings scored (judge merged: False)
+- `2026-12-06 04:02` judge Qwen3.5-35B-A3B-4bit on 9b/main_9b_emi: 450 new items, unparsable=0, 306s
+- `2026-12-06 04:03` judge Qwen3.5-35B-A3B-4bit on 9b/prompted_emirati_9b: 50 new items, unparsable=0, 34s
+- `2026-12-06 04:05` summary 9b: baseline coherence 4.72; sweet spot L8 α=3: Emirati 0.08, other-dialect 0.38, coherence 4.37; max-Emirati L20 α=6: 0.16 (coherence 3.25); prompted: Emirati 0.04
+- 9B on 50 prompts (judged): baseline coherence 4.72. **Sweet spot L8 α=3: Emirati 8%, other dialects 38%, coherence 4.37.** Max Emirati is 16% (L20 α=6, coherence 3.25). Prompted: Emirati 4%, other dialects 40%. The 12-prompt scan (first 12 prompts are all daily-life) had overstated 9B: 17% prompted, 25–33% steered. Scale 4B→9B doesn't change the conclusion.
+- Bug fixed: the 9B logit lens first used embed_tokens, but 9B has an untied lm_head. Also, the judge step in main_9b.sh failed on a relative path after `cd ..`, so I re-ran it by hand.
+- Deliverables prepared, nothing pushed: README.md, LINKEDIN.md, hf_export/ (per-layer vectors for 4B emi/combo/spec, 9B emi, 0.8B emi, plus the model card), space/ (4B results explorer + live 0.8B, tested locally), data/human_eval_30.csv (blind; 20 steered from L8/L14 α=6, 5 prompted, 5 baseline). **CHECKPOINT 2: waiting for owner approval before any GitHub/HF push.**

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+artifacts/acts/
+artifacts/gens/*.tmp
+logs/
+.DS_Store
+.ipynb_checkpoints/
+# private / internal (not part of the public project)
+PRD*.md
+PLAN.md
+LINKEDIN.md
+hf_export/
+data/human_eval_30*
+artifacts/prompted_emirati_4b_smoke.json
+*.joblib.tmp

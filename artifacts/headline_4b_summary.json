@@ -1,0 +1,89 @@
+{
+ "one_liner": "At the best coherent setting (layer 8, α=6) 8% of outputs are classified Emirati and 42% other dialects.",
+ "headline": [
+  {
+   "condition": "baseline (no steering)",
+   "emirati_share_clf": 0.0,
+   "emirati_fluent_share": 0.0,
+   "otherdia_share_clf": 0.0,
+   "msa_share_clf": 1.0,
+   "nadi_gulf_share": 0.14,
+   "marker_rate": 0.0,
+   "judge_fluency": 4.46,
+   "judge_relevance": 4.94,
+   "judge_coherence": 4.7,
+   "ppl": 1.719,
+   "distinct2": 0.9965
+  },
+  {
+   "condition": "prompted: 'answer in Emirati'",
+   "emirati_share_clf": 0.02,
+   "emirati_fluent_share": 0.02,
+   "otherdia_share_clf": 0.44,
+   "msa_share_clf": 0.46,
+   "nadi_gulf_share": 0.12,
+   "marker_rate": 1.2071,
+   "judge_fluency": 3.56,
+   "judge_relevance": 4.74,
+   "judge_coherence": 4.15,
+   "ppl": 4.2822,
+   "distinct2": 0.9979
+  },
+  {
+   "condition": "steered d_emi, sweet spot (L8, α=6)",
+   "emirati_share_clf": 0.08,
+   "emirati_fluent_share": 0.08,
+   "otherdia_share_clf": 0.42,
+   "msa_share_clf": 0.44,
+   "nadi_gulf_share": 0.1,
+   "marker_rate": 1.2107,
+   "judge_fluency": 3.16,
+   "judge_relevance": 4.54,
+   "judge_coherence": 3.85,
+   "ppl": 4.2483,
+   "distinct2": 0.9872
+  },
+  {
+   "condition": "steered d_emi, max Emirati (L16, α=16)",
+   "emirati_share_clf": 0.52,
+   "emirati_fluent_share": 0.0,
+   "otherdia_share_clf": 0.28,
+   "msa_share_clf": 0.0,
+   "nadi_gulf_share": 0.02,
+   "marker_rate": 0.087,
+   "judge_fluency": 1.0,
+   "judge_relevance": 1.0,
+   "judge_coherence": 1.0,
+   "ppl": 2.418,
+   "distinct2": 0.5654
+  },
+  {
+   "condition": "steered combo, sweet spot (L8, α=6)",
+   "emirati_share_clf": 0.0,
+   "emirati_fluent_share": 0.0,
+   "otherdia_share_clf": 0.24,
+   "msa_share_clf": 0.76,
+   "nadi_gulf_share": 0.14,
+   "marker_rate": 0.6293,
+   "judge_fluency": 3.48,
+   "judge_relevance": 4.72,
+   "judge_coherence": 4.1,
+   "ppl": 3.8489,
+   "distinct2": 0.9897
+  },
+  {
+   "condition": "prompted + Emirati-vs-other-dialects vector (L12, α=8)",
+   "emirati_share_clf": 0.06,
+   "emirati_fluent_share": 0.06,
+   "otherdia_share_clf": 0.1,
+   "msa_share_clf": 0.8,
+   "nadi_gulf_share": 0.56,
+   "marker_rate": 0.3355,
+   "judge_fluency": 3.52,
+   "judge_relevance": 4.26,
+   "judge_coherence": 3.89,
+   "ppl": 6.1419,
+   "distinct2": 0.8924
+  }
+ ]
+}
